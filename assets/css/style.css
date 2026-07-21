@@ -1422,3 +1422,246 @@ footer{
         grid-template-columns:1fr;
     }
 }
+
+.donation-section{
+    position:relative;
+    padding:120px 0 130px;
+    background:linear-gradient(135deg, #ffffff 0%, #f5f8fc 100%);
+    overflow:hidden;
+}
+
+.donation-section::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(212,175,55,0.10), transparent 20%),
+        radial-gradient(circle at 85% 18%, rgba(6,20,45,0.05), transparent 24%),
+        linear-gradient(120deg, rgba(255,255,255,0.85) 0%, transparent 70%);
+    pointer-events:none;
+}
+
+.donation-section .container{
+    position:relative;
+    z-index:1;
+}
+
+.donation-intro{
+    max-width:760px;
+    margin:0 auto 3rem;
+    text-align:center;
+}
+
+.donation-badge{
+    margin-bottom:1rem;
+}
+
+.donation-intro h2{
+    font-size:clamp(2rem, 3.8vw, 2.9rem);
+    line-height:1.2;
+    color:#06142D;
+    margin-bottom:1rem;
+    letter-spacing:-0.02em;
+}
+
+.donation-intro p{
+    color:#4b5563;
+    font-size:1.05rem;
+    line-height:1.9;
+}
+
+.donation-grid{
+    display:grid;
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+    gap:1.3rem;
+}
+
+.donation-card{
+    display:flex;
+    flex-direction:column;
+    padding:1.45rem 1.2rem;
+    border-radius:20px;
+    background:rgba(255,255,255,0.82);
+    border:1px solid rgba(212,175,55,0.18);
+    box-shadow:0 20px 45px rgba(6,20,45,0.06);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    transition:transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.donation-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 26px 56px rgba(6,20,45,0.12);
+}
+
+.donation-icon{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:56px;
+    height:56px;
+    margin-bottom:1rem;
+    border-radius:16px;
+    background:linear-gradient(135deg, rgba(212,175,55,0.18), rgba(255,248,221,0.9));
+    color:#D4AF37;
+    font-size:1.35rem;
+    box-shadow:0 12px 24px rgba(212,175,55,0.12);
+}
+
+.donation-chip{
+    display:inline-block;
+    margin-bottom:0.7rem;
+    padding:0.4rem 0.7rem;
+    border-radius:999px;
+    background:rgba(212,175,55,0.12);
+    color:#b68910;
+    font-size:0.76rem;
+    font-weight:700;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+}
+
+.donation-card h3{
+    color:#06142D;
+    font-size:1.15rem;
+    margin-bottom:0.6rem;
+}
+
+.donation-card p{
+    color:#64748b;
+    line-height:1.75;
+    margin-bottom:1rem;
+    font-size:0.95rem;
+}
+
+.donation-progress{
+    margin-top:auto;
+    margin-bottom:1rem;
+}
+
+.donation-bar{
+    position:relative;
+    width:100%;
+    height:8px;
+    border-radius:999px;
+    background:rgba(6,20,45,0.08);
+    overflow:hidden;
+    margin-bottom:0.55rem;
+}
+
+.donation-bar span{
+    display:block;
+    height:100%;
+    border-radius:inherit;
+    background:linear-gradient(90deg, #D4AF37 0%, #f0c44e 100%);
+    animation:donationGrow 1.2s ease forwards;
+}
+
+.donation-meta{
+    display:flex;
+    justify-content:space-between;
+    gap:0.5rem;
+    font-size:0.8rem;
+    color:#4b5563;
+}
+
+.donation-link{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:0.8rem 1rem;
+    border-radius:999px;
+    background:linear-gradient(135deg, #D4AF37 0%, #f0c44e 100%);
+    color:#06142D;
+    font-weight:700;
+    text-decoration:none;
+    transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.donation-link:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 22px rgba(212,175,55,0.18);
+}
+
+.donation-banner{
+    margin-top:2rem;
+    padding:2rem;
+    border-radius:24px;
+    background:linear-gradient(135deg, #06142D 0%, #0e2951 100%);
+    color:#fff;
+    box-shadow:0 24px 50px rgba(6,20,45,0.14);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1.5rem;
+}
+
+.donation-banner-badge{
+    display:inline-block;
+    margin-bottom:0.75rem;
+    padding:0.4rem 0.75rem;
+    border-radius:999px;
+    background:rgba(212,175,55,0.15);
+    color:#f0c44e;
+    font-size:0.78rem;
+    font-weight:700;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+}
+
+.donation-banner h3{
+    font-size:1.7rem;
+    margin-bottom:0.7rem;
+}
+
+.donation-banner p{
+    color:#dfe7f4;
+    line-height:1.8;
+    max-width:700px;
+}
+
+.donation-banner-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.8rem;
+}
+
+.donation-link-banner{
+    background:linear-gradient(135deg, #D4AF37 0%, #f0c44e 100%);
+}
+
+.donation-link-outline{
+    background:transparent;
+    color:#fff;
+    border:1px solid rgba(255,255,255,0.24);
+}
+
+@keyframes donationGrow{
+    from{transform:scaleX(0); transform-origin:left;}
+    to{transform:scaleX(1); transform-origin:left;}
+}
+
+@media (max-width:900px){
+    .donation-grid{
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+    }
+
+    .donation-banner{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+}
+
+@media (max-width:600px){
+    .donation-section{
+        padding:80px 0 90px;
+    }
+
+    .donation-grid{
+        grid-template-columns:1fr;
+    }
+
+    .donation-banner{
+        padding:1.5rem;
+    }
+}
