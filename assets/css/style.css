@@ -1237,3 +1237,188 @@ footer{
         grid-template-columns:1fr;
     }
 }
+
+.media-section{
+    position:relative;
+    padding:120px 0 130px;
+    background:linear-gradient(135deg, #ffffff 0%, #f7f9fc 100%);
+    overflow:hidden;
+}
+
+.media-section::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(212,175,55,0.10), transparent 20%),
+        radial-gradient(circle at 85% 18%, rgba(6,20,45,0.05), transparent 24%),
+        linear-gradient(120deg, rgba(255,255,255,0.8) 0%, transparent 70%);
+    pointer-events:none;
+}
+
+.media-section .container{
+    position:relative;
+    z-index:1;
+}
+
+.media-intro{
+    max-width:760px;
+    margin:0 auto 3rem;
+    text-align:center;
+}
+
+.media-badge{
+    margin-bottom:1rem;
+}
+
+.media-intro h2{
+    font-size:clamp(2rem, 3.8vw, 2.9rem);
+    line-height:1.2;
+    color:#06142D;
+    margin-bottom:1rem;
+    letter-spacing:-0.02em;
+}
+
+.media-intro p{
+    color:#4b5563;
+    font-size:1.05rem;
+    line-height:1.9;
+}
+
+.media-grid{
+    display:grid;
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+    gap:1.3rem;
+}
+
+.media-card{
+    display:flex;
+    flex-direction:column;
+    border-radius:20px;
+    background:rgba(255,255,255,0.8);
+    border:1px solid rgba(212,175,55,0.18);
+    box-shadow:0 20px 45px rgba(6,20,45,0.06);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    overflow:hidden;
+    transition:transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.media-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 26px 56px rgba(6,20,45,0.12);
+}
+
+.media-image,
+.media-placeholder{
+    position:relative;
+    min-height:190px;
+    overflow:hidden;
+}
+
+.media-image{
+    width:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform 0.5s ease;
+}
+
+.media-card:hover .media-image,
+.media-card:hover .media-placeholder{
+    transform:scale(1.04);
+}
+
+.media-placeholder{
+    background-size:cover;
+    background-position:center;
+}
+
+.media-placeholder::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(135deg, rgba(6,20,45,0.18), rgba(212,175,55,0.22));
+}
+
+.media-glow{
+    position:absolute;
+    inset:auto 16px 16px auto;
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(212,175,55,0.45) 0%, transparent 70%);
+    filter:blur(8px);
+}
+
+.media-events{background:linear-gradient(135deg, #14304f 0%, #0a1b33 100%);} 
+.media-seminars{background:linear-gradient(135deg, #3a2e12 0%, #0a1b33 100%);} 
+.media-publications{background:linear-gradient(135deg, #2a4d5f 0%, #0a1b33 100%);} 
+.media-lectures{background:linear-gradient(135deg, #3f2f59 0%, #0a1b33 100%);} 
+.media-students{background:linear-gradient(135deg, #1d5a4d 0%, #0a1b33 100%);} 
+.media-service{background:linear-gradient(135deg, #6b3d12 0%, #0a1b33 100%);} 
+.media-digital{background:linear-gradient(135deg, #2b4d73 0%, #0a1b33 100%);} 
+.media-gallery{background:linear-gradient(135deg, #4e3b1d 0%, #0a1b33 100%);} 
+
+.media-content{
+    padding:1.2rem 1.1rem 1.3rem;
+}
+
+.media-chip{
+    display:inline-block;
+    margin-bottom:0.7rem;
+    padding:0.4rem 0.7rem;
+    border-radius:999px;
+    background:rgba(212,175,55,0.12);
+    color:#b68910;
+    font-size:0.76rem;
+    font-weight:700;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+}
+
+.media-content h3{
+    color:#06142D;
+    font-size:1.1rem;
+    margin-bottom:0.6rem;
+}
+
+.media-content p{
+    color:#64748b;
+    line-height:1.75;
+    margin-bottom:1rem;
+    font-size:0.95rem;
+}
+
+.media-link{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:0.75rem 0.95rem;
+    border-radius:999px;
+    background:linear-gradient(135deg, #D4AF37 0%, #f0c44e 100%);
+    color:#06142D;
+    font-weight:700;
+    text-decoration:none;
+    transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.media-link:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 22px rgba(212,175,55,0.18);
+}
+
+@media (max-width:900px){
+    .media-grid{
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width:600px){
+    .media-section{
+        padding:80px 0 90px;
+    }
+
+    .media-grid{
+        grid-template-columns:1fr;
+    }
+}
