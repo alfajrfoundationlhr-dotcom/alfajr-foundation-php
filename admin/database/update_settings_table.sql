@@ -1,0 +1,38 @@
+DROP TABLE IF EXISTS settings;
+
+CREATE TABLE settings (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+
+    logo VARCHAR(255) DEFAULT NULL,
+
+    foundation_name VARCHAR(255) NOT NULL,
+    urdu_name VARCHAR(255) DEFAULT NULL,
+    tagline VARCHAR(255) DEFAULT NULL,
+
+    registration_number VARCHAR(100) DEFAULT NULL,
+    registration_date DATE DEFAULT NULL,
+
+    office_address TEXT DEFAULT NULL,
+
+    phone VARCHAR(100) DEFAULT NULL,
+    whatsapp VARCHAR(100) DEFAULT NULL,
+    email VARCHAR(255) DEFAULT NULL,
+    website VARCHAR(255) DEFAULT NULL,
+
+    facebook VARCHAR(255) DEFAULT NULL,
+    youtube VARCHAR(255) DEFAULT NULL,
+    twitter VARCHAR(255) DEFAULT NULL,
+
+    google_map_url TEXT DEFAULT NULL,
+
+    footer_copyright TEXT DEFAULT NULL,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO settings (foundation_name)
+VALUES ('AL-FAJR FOUNDATION');

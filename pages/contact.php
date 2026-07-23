@@ -70,7 +70,7 @@ $social_links = [
 
             <div class="contact-card contact-form reveal">
                 <h3>Send a Message</h3>
-                <form>
+                <form method="post" action="contact-submit.php">
                     <div class="form-row">
                         <label>
                             <span>Full Name</span>
