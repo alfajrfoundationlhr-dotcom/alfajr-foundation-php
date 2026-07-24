@@ -1,9 +1,14 @@
+<?php
+$aboutInstCount = count(getInstitutions());
+$aboutProjCount = count(getProjects());
+$aboutEstYear = !empty($foundationRegistrationDate) ? date('Y', strtotime($foundationRegistrationDate)) : '2026';
+?>
 <section class="hero-section">
     <div class="hero-overlay"></div>
     <div class="container hero-grid">
         <div class="hero-content">
             <p class="hero-kicker">Compassion in Action</p>
-            <h1>AL-FAJR FOUNDATION</h1>
+            <h1><?= htmlspecialchars($foundationName) ?></h1>
             <p class="hero-subtitle">Serving Humanity Through<br>Education • Welfare • Media</p>
             <p class="hero-description">
                 Building a brighter future through Islamic values, education, community development and humanitarian services.
@@ -92,15 +97,15 @@
 
             <div class="about-stats">
                 <div class="stat-card reveal">
-                    <strong data-count="2026">0</strong>
+                    <strong data-count="<?= htmlspecialchars((string)$aboutEstYear) ?>">0</strong>
                     <span>Established</span>
                 </div>
                 <div class="stat-card reveal">
-                    <strong data-count="3">0</strong>
+                    <strong data-count="<?= $aboutInstCount ?>">0</strong>
                     <span>Institutions</span>
                 </div>
                 <div class="stat-card reveal">
-                    <strong data-count="25">0</strong>
+                    <strong data-count="<?= $aboutProjCount ?>">0</strong>
                     <span>Projects</span>
                 </div>
                 <div class="stat-card reveal">

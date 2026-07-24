@@ -1,0 +1,921 @@
+/*==================================================
+ AL FAJR FOUNDATION
+ PROJECTS SECTION
+ Premium Version
+==================================================*/
+
+
+/*=========================================
+SECTION
+=========================================*/
+
+.projects-section{
+
+    position:relative;
+
+    overflow:hidden;
+
+    padding:150px 0;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #fdfbf6 45%,
+            #f7f2e8 100%
+        );
+
+}
+
+
+/*=========================================
+LIGHT EFFECTS
+=========================================*/
+
+.projects-light{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    pointer-events:none;
+
+    filter:blur(70px);
+
+}
+
+.projects-light.one{
+
+    width:650px;
+
+    height:650px;
+
+    left:-250px;
+
+    top:-180px;
+
+    background:
+
+        rgba(212,175,55,.12);
+
+}
+
+.projects-light.two{
+
+    width:520px;
+
+    height:520px;
+
+    right:-180px;
+
+    bottom:-150px;
+
+    background:
+
+        rgba(6,20,45,.08);
+
+}
+
+
+/*=========================================
+GRID
+=========================================*/
+
+.projects-grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+        repeat(2,1fr);
+
+    gap:42px;
+
+    margin-top:90px;
+
+}
+
+
+/*=========================================
+CARD
+=========================================*/
+
+.project-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:34px;
+
+    background:#ffffff;
+
+    border:1px solid rgba(212,175,55,.18);
+
+    box-shadow:
+
+        0 22px 60px rgba(0,0,0,.08);
+
+    transition:
+
+        transform .45s ease,
+
+        box-shadow .45s ease,
+
+        border-color .45s ease;
+
+}
+
+.project-card:hover{
+
+    transform:translateY(-14px);
+
+    border-color:
+
+        rgba(212,175,55,.45);
+
+    box-shadow:
+
+        0 35px 90px rgba(0,0,0,.12);
+
+}
+
+
+/*=========================================
+SHINE
+=========================================*/
+
+.project-shine{
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:55%;
+
+    height:100%;
+
+    z-index:5;
+
+    pointer-events:none;
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            transparent,
+
+            rgba(255,255,255,.55),
+
+            transparent
+
+        );
+
+    transform:skewX(-22deg);
+
+}
+
+.project-card:hover .project-shine{
+
+    animation:projectShine 1.15s ease;
+
+}
+
+
+/*=========================================
+IMAGE
+=========================================*/
+
+.project-image{
+
+    position:relative;
+
+    overflow:hidden;
+
+    height:310px;
+
+}
+
+.project-image img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    display:block;
+
+    transition:
+
+        transform .8s ease,
+
+        filter .5s ease;
+
+}
+
+.project-card:hover .project-image img{
+
+    transform:scale(1.08);
+
+    filter:saturate(110%);
+
+}
+
+
+/*=========================================
+OVERLAY
+=========================================*/
+
+.project-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+
+            to top,
+
+            rgba(6,20,45,.65),
+
+            rgba(6,20,45,.05)
+
+        );
+
+}
+
+
+/*=========================================
+CATEGORY BADGE
+=========================================*/
+
+.project-category{
+
+    position:absolute;
+
+    left:28px;
+
+    top:28px;
+
+    padding:10px 18px;
+
+    border-radius:999px;
+
+    background:
+
+        rgba(255,255,255,.94);
+
+    color:var(--navy);
+
+    font-weight:700;
+
+    font-size:.82rem;
+
+    letter-spacing:.08em;
+
+    z-index:3;
+
+}/*==================================================
+ PART 2
+ CONTENT • PROGRESS • BUTTONS
+==================================================*/
+
+
+/*=========================================
+CONTENT
+=========================================*/
+
+.project-content{
+
+    padding:38px;
+
+}
+
+
+/*=========================================
+TITLE
+=========================================*/
+
+.project-content h3{
+
+    margin:0 0 18px;
+
+    font-family:"Playfair Display",serif;
+
+    font-size:2rem;
+
+    line-height:1.3;
+
+    color:var(--navy);
+
+    transition:color .35s ease;
+
+}
+
+.project-card:hover h3{
+
+    color:var(--gold);
+
+}
+
+
+/*=========================================
+DESCRIPTION
+=========================================*/
+
+.project-content p{
+
+    margin:0 0 30px;
+
+    color:var(--muted);
+
+    line-height:2;
+
+    font-size:1rem;
+
+}
+
+
+/*=========================================
+PROGRESS
+=========================================*/
+
+.project-progress{
+
+    margin-bottom:28px;
+
+}
+
+.progress-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:10px;
+
+}
+
+.progress-top span{
+
+    color:#6b7280;
+
+    font-size:.90rem;
+
+    font-weight:600;
+
+}
+
+.progress-top strong{
+
+    color:var(--gold);
+
+    font-size:1rem;
+
+}
+
+
+/*=========================================
+TRACK
+=========================================*/
+
+.progress-track{
+
+    width:100%;
+
+    height:10px;
+
+    overflow:hidden;
+
+    border-radius:999px;
+
+    background:#edf2f7;
+
+}
+
+
+/*=========================================
+FILL
+=========================================*/
+
+.progress-fill{
+
+    height:100%;
+
+    border-radius:999px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            var(--gold),
+            #f2d46d
+        );
+
+    box-shadow:
+
+        0 0 18px rgba(212,175,55,.45);
+
+}
+
+
+/*=========================================
+STATUS
+=========================================*/
+
+.project-meta{
+
+    margin-bottom:28px;
+
+}
+
+.project-status{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:8px 18px;
+
+    border-radius:999px;
+
+    background:
+
+        rgba(212,175,55,.12);
+
+    color:var(--gold);
+
+    font-weight:700;
+
+    font-size:.85rem;
+
+    letter-spacing:.08em;
+
+}
+
+
+/*=========================================
+FOOTER
+=========================================*/
+
+.project-footer{
+
+    display:flex;
+
+    justify-content:flex-start;
+
+    align-items:center;
+
+}
+
+
+/*=========================================
+BUTTON
+=========================================*/
+
+.project-link{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    text-decoration:none;
+
+    font-weight:700;
+
+    color:var(--navy);
+
+    transition:.35s ease;
+
+}
+
+.project-link i{
+
+    transition:transform .35s ease;
+
+}
+
+.project-card:hover .project-link{
+
+    color:var(--gold);
+
+}
+
+.project-card:hover .project-link i{
+
+    transform:translateX(8px);
+
+}
+/*==================================================
+ PART 3
+ CTA • ANIMATIONS • RESPONSIVE
+==================================================*/
+
+
+/*=========================================
+ CTA SECTION
+=========================================*/
+
+.projects-cta{
+
+    margin-top:100px;
+
+    padding:60px;
+
+    border-radius:36px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--navy),
+            #0b2247
+        );
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:50px;
+
+    overflow:hidden;
+
+    position:relative;
+
+    box-shadow:
+        0 30px 80px rgba(6,20,45,.22);
+
+}
+
+
+/*=========================================
+ CTA GLOW
+=========================================*/
+
+.projects-cta::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:420px;
+
+    height:420px;
+
+    right:-180px;
+
+    top:-150px;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+
+            circle,
+
+            rgba(212,175,55,.25),
+
+            transparent 70%
+
+        );
+
+    filter:blur(30px);
+
+}
+
+
+/*=========================================
+ CTA CONTENT
+=========================================*/
+
+.projects-cta-content{
+
+    position:relative;
+
+    z-index:2;
+
+    max-width:700px;
+
+}
+
+.projects-cta-subtitle{
+
+    display:inline-block;
+
+    margin-bottom:15px;
+
+    color:#f4d777;
+
+    font-size:.82rem;
+
+    font-weight:700;
+
+    letter-spacing:.25em;
+
+}
+
+.projects-cta h3{
+
+    margin:0 0 20px;
+
+    color:#ffffff;
+
+    font-family:"Playfair Display",serif;
+
+    font-size:2.6rem;
+
+    line-height:1.25;
+
+}
+
+.projects-cta p{
+
+    margin:0;
+
+    color:rgba(255,255,255,.82);
+
+    line-height:2;
+
+}
+
+
+/*=========================================
+ CTA BUTTONS
+=========================================*/
+
+.projects-cta-actions{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+.projects-cta-actions a{
+
+    text-decoration:none;
+
+    padding:16px 30px;
+
+    border-radius:999px;
+
+    font-weight:700;
+
+    transition:.35s ease;
+
+    text-align:center;
+
+}
+
+.btn-primary{
+
+    background:var(--gold);
+
+    color:var(--navy);
+
+}
+
+.btn-primary:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+
+        0 20px 40px rgba(212,175,55,.35);
+
+}
+
+.btn-secondary{
+
+    border:2px solid rgba(255,255,255,.35);
+
+    color:#ffffff;
+
+    background:transparent;
+
+}
+
+.btn-secondary:hover{
+
+    background:#ffffff;
+
+    color:var(--navy);
+
+}
+
+
+/*=========================================
+ CARD ENTRANCE
+=========================================*/
+
+.project-card{
+
+    opacity:0;
+
+    transform:translateY(60px);
+
+    animation:projectFade .8s ease forwards;
+
+}
+
+.project-card:nth-child(1){animation-delay:.15s;}
+.project-card:nth-child(2){animation-delay:.30s;}
+.project-card:nth-child(3){animation-delay:.45s;}
+.project-card:nth-child(4){animation-delay:.60s;}
+.project-card:nth-child(5){animation-delay:.75s;}
+.project-card:nth-child(6){animation-delay:.90s;}
+
+
+/*=========================================
+ SHINE
+=========================================*/
+
+@keyframes projectShine{
+
+    from{
+
+        left:-120%;
+
+    }
+
+    to{
+
+        left:170%;
+
+    }
+
+}
+
+
+/*=========================================
+ ENTRANCE
+=========================================*/
+
+@keyframes projectFade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(60px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/*=========================================
+ RESPONSIVE
+=========================================*/
+
+@media(max-width:1100px){
+
+.projects-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.projects-cta{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+.projects-cta-actions{
+
+width:100%;
+
+max-width:340px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.projects-section{
+
+padding:110px 0;
+
+}
+
+.project-image{
+
+height:240px;
+
+}
+
+.project-content{
+
+padding:30px;
+
+}
+
+.project-content h3{
+
+font-size:1.7rem;
+
+}
+
+.projects-cta{
+
+padding:45px 30px;
+
+}
+
+.projects-cta h3{
+
+font-size:2rem;
+
+}
+
+}
+
+@media(max-width:520px){
+
+.project-card{
+
+border-radius:24px;
+
+}
+
+.project-image{
+
+height:210px;
+
+}
+
+.project-content{
+
+padding:24px;
+
+}
+
+.project-content h3{
+
+font-size:1.45rem;
+
+}
+
+.project-content p{
+
+font-size:.94rem;
+
+line-height:1.9;
+
+}
+
+.projects-cta{
+
+border-radius:28px;
+
+padding:35px 22px;
+
+}
+
+.projects-cta h3{
+
+font-size:1.6rem;
+
+}
+
+.projects-cta-actions a{
+
+padding:14px 22px;
+
+}
+
+}

@@ -1,21 +1,11 @@
 <?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/../../includes/db.php';
+require_once __DIR__ . '/../../includes/settings.php';
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
-}
-
-$host = '127.0.0.1';
-$dbName = 'alfajr_foundation_admin';
-$dbUser = 'root';
-$dbPass = '';
-
-try {
-    $pdo = new PDO("mysql:host={$host};dbname={$dbName};charset=utf8mb4", $dbUser, $dbPass, [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        PDO::ATTR_EMULATE_PREPARES => false,
-    ]);
-} catch (PDOException $e) {
-    die('Database connection failed. Please create the database first.');
 }
 
 function csrf_token(): string

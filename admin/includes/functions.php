@@ -59,15 +59,24 @@ function uploadImage(array $file, string $destination)
 /**
  * Delete Image
  */
-function deleteImage(?string $file, string $folder): void
+function deleteImage(?string $param1, ?string $param2 = null): void
 {
-    if (!$file) {
+    if (empty($param1)) {
         return;
+    }
+
+    $file = $param1;
+    $folder = $param2 ?? '';
+
+    // Dynamically support both (file, folder) and (folder, file) parameter orders
+    if (is_dir($param1) && !empty($param2)) {
+        $folder = $param1;
+        $file = $param2;
     }
 
     $path = rtrim($folder, '/') . '/' . $file;
 
-    if (file_exists($path)) {
+    if (is_file($path)) {
         unlink($path);
     }
 }

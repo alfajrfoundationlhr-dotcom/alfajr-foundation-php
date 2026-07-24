@@ -1,93 +1,188 @@
 <?php
-$media_items = [
-    [
-        'category' => 'Events',
-        'title' => 'Community Events',
-        'description' => 'Capturing meaningful gatherings, outreach programs and inspiring moments from the field.',
-        'image_url' => '',
-        'image_class' => 'media-events'
-    ],
-    [
-        'category' => 'Seminars',
-        'title' => 'Knowledge Seminars',
-        'description' => 'Showcasing educational seminars focused on Islamic values, leadership and community growth.',
-        'image_url' => '',
-        'image_class' => 'media-seminars'
-    ],
-    [
-        'category' => 'Publications',
-        'title' => 'Publications & Books',
-        'description' => 'A glimpse into curated publications designed to inform, inspire and guide readers.',
-        'image_url' => '',
-        'image_class' => 'media-publications'
-    ],
-    [
-        'category' => 'Islamic Lectures',
-        'title' => 'Islamic Lectures',
-        'description' => 'Highlighting impactful lectures that bring spiritual insight and practical guidance.',
-        'image_url' => '',
-        'image_class' => 'media-lectures'
-    ],
-    [
-        'category' => 'Student Activities',
-        'title' => 'Student Activities',
-        'description' => 'Celebrating youth engagement, learning sessions and developmental experiences.',
-        'image_url' => '',
-        'image_class' => 'media-students'
-    ],
-    [
-        'category' => 'Community Service',
-        'title' => 'Community Service',
-        'description' => 'Stories of service, compassion and care delivered directly to those in need.',
-        'image_url' => '',
-        'image_class' => 'media-service'
-    ],
-    [
-        'category' => 'Digital Media',
-        'title' => 'Digital Media',
-        'description' => 'Modern storytelling through digital content, campaigns and multimedia outreach.',
-        'image_url' => '',
-        'image_class' => 'media-digital'
-    ],
-    [
-        'category' => 'Photo Gallery',
-        'title' => 'Photo Gallery',
-        'description' => 'A curated collection of portraits, moments and milestones from our work.',
-        'image_url' => '',
-        'image_class' => 'media-gallery'
-    ]
-];
+$gallery = getMedia();
 ?>
 
-<section id="media" class="media-section">
+<!-- =========================================
+ MEDIA SECTION
+========================================== -->
+
+<section class="media-section" id="media">
+
+    <div class="media-light one"></div>
+
+    <div class="media-light two"></div>
+
     <div class="container">
-        <div class="media-intro reveal">
-            <span class="about-badge media-badge">OUR MEDIA</span>
-            <h2>Sharing Knowledge Through Modern Media</h2>
+
+        <div class="section-heading">
+
+            <span class="section-subtitle">
+
+                OUR GALLERY
+
+            </span>
+
+            <h2>
+
+                Moments
+
+                <span>That Inspire</span>
+
+            </h2>
+
+            <div class="heading-divider"></div>
+
             <p>
-                Explore our educational activities, Islamic events, publications, seminars, community services, and media productions.
+
+                Every picture reflects a story of hope,
+                compassion,
+                education,
+                and community service.
+
             </p>
+
         </div>
 
-        <div class="media-grid">
-            <?php foreach ($media_items as $item): ?>
-                <article class="media-card reveal">
-                    <?php if (!empty($item['image_url'])): ?>
-                        <img class="media-image" src="<?php echo htmlspecialchars($item['image_url']); ?>" alt="<?php echo htmlspecialchars($item['title']); ?>" />
-                    <?php else: ?>
-                        <div class="media-image media-placeholder <?php echo htmlspecialchars($item['image_class']); ?>" role="img" aria-label="<?php echo htmlspecialchars($item['title']); ?>">
-                            <div class="media-glow"></div>
-                        </div>
-                    <?php endif; ?>
+        <div class="gallery-grid">
 
-                    <div class="media-content">
-                        <span class="media-chip"><?php echo htmlspecialchars($item['category']); ?></span>
-                        <h3><?php echo htmlspecialchars($item['title']); ?></h3>
-                        <p><?php echo htmlspecialchars($item['description']); ?></p>
-                        <a href="#contact" class="media-link">View Gallery</a>
-                    </div>
-                </article>
-            <?php endforeach; ?>
+<?php if(!empty($gallery)): ?>
+
+<?php foreach($gallery as $item): ?>
+
+<article class="gallery-card">
+
+    <div class="gallery-image">
+
+        <img
+            src="<?php echo imageUrl('media', $item['image']); ?>"
+            alt="<?php echo htmlspecialchars($item['title']); ?>">
+
+        <div class="gallery-overlay"></div>
+
+        <div class="gallery-category">
+
+            <?php echo htmlspecialchars($item['media_type'] ?? 'media'); ?>
+
         </div>
+
     </div>
+
+    <div class="gallery-content">
+
+        <h3>
+
+            <?php echo htmlspecialchars($item['title'] ?? ''); ?>
+
+        </h3>
+                <div class="gallery-footer">
+
+            <a
+                href="<?php echo imageUrl('media', $item['image']); ?>"
+                class="gallery-view"
+                data-gallery>
+
+                View Image
+
+                <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</article>
+
+<?php endforeach; ?>
+
+<?php else: ?>
+
+<!-- =========================================
+ EMPTY STATE
+========================================== -->
+
+<article class="gallery-card empty-gallery">
+
+    <div class="gallery-empty-icon">
+
+        <i class="fa-solid fa-camera-retro"></i>
+
+    </div>
+
+    <h3>
+
+        Gallery Coming Soon
+
+    </h3>
+
+    <p>
+
+        Photos and videos published from the
+        Admin Panel will automatically appear here.
+
+    </p>
+
+</article>
+
+<?php endif; ?>
+
+        </div>
+
+        <!-- =========================================
+             CTA
+        ========================================== -->
+
+        <div class="gallery-cta">
+
+            <div class="gallery-cta-content">
+
+                <span>
+
+                    OUR JOURNEY
+
+                </span>
+
+                <h3>
+
+                    Every Picture Tells A Story
+
+                </h3>
+
+                <p>
+
+                    Explore memorable moments from
+                    educational,
+                    humanitarian,
+                    welfare,
+                    and community development activities
+                    carried out by Al Fajr Foundation.
+
+                </p>
+
+            </div>
+
+            <div class="gallery-cta-buttons">
+
+                <a
+                    href="gallery.php"
+                    class="btn-primary">
+
+                    View Complete Gallery
+
+                </a>
+
+                <a
+                    href="#contact"
+                    class="btn-secondary">
+
+                    Become Part of Our Journey
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </section>

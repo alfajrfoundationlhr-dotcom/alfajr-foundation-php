@@ -1,127 +1,266 @@
-<section id="projects" class="projects-section">
+<?php
+$projects = getProjects();
+?>
+
+<!-- ==========================================================
+     PROJECTS SECTION
+========================================================== -->
+
+<section class="projects-section" id="projects">
+
+    <div class="projects-light one"></div>
+
+    <div class="projects-light two"></div>
+
     <div class="container">
-        <div class="projects-intro reveal">
-            <span class="about-badge projects-badge">OUR PROJECTS</span>
-            <h2>Serving Humanity Through Impactful Projects</h2>
+
+        <!-- ==========================
+             SECTION HEADER
+        =========================== -->
+
+        <div class="section-heading">
+
+            <span class="section-subtitle">
+
+                OUR PROJECTS
+
+            </span>
+
+            <h2>
+
+                Creating
+
+                <span>Lasting Impact</span>
+
+            </h2>
+
+            <div class="heading-divider"></div>
+
             <p>
-                Al-Fajr Foundation is committed to education, welfare, mosque development, humanitarian relief, and community empowerment through sustainable projects.
+
+                Every project reflects our commitment to education,
+                humanitarian relief,
+                sustainable development,
+                and serving humanity with sincerity.
+
             </p>
+
         </div>
+
+        <!-- ==========================
+             PROJECT GRID
+        =========================== -->
 
         <div class="projects-grid">
-            <article class="project-card reveal">
-                <div class="project-media media-education" aria-hidden="true">
-                    <div class="project-glow"></div>
-                </div>
-                <div class="project-content">
-                    <span class="project-chip">Education</span>
-                    <h3>Education Support</h3>
-                    <p>Expanding access to quality learning opportunities for underserved students and families.</p>
-                    <div class="project-progress">
-                        <div class="progress-bar"><span style="width: 78%"></span></div>
-                        <div class="progress-meta">
-                            <span>Raised $78,000</span>
-                            <span>Goal $100,000</span>
-                        </div>
-                    </div>
-                    <a href="#donate" class="project-link">Donate Now</a>
-                </div>
-            </article>
 
-            <article class="project-card reveal">
-                <div class="project-media media-mosque" aria-hidden="true">
-                    <div class="project-glow"></div>
-                </div>
-                <div class="project-content">
-                    <span class="project-chip">Welfare</span>
-                    <h3>Mosque Construction</h3>
-                    <p>Building and restoring sacred spaces that serve prayer, learning, and community gathering.</p>
-                    <div class="project-progress">
-                        <div class="progress-bar"><span style="width: 64%"></span></div>
-                        <div class="progress-meta">
-                            <span>Raised $64,000</span>
-                            <span>Goal $100,000</span>
-                        </div>
-                    </div>
-                    <a href="#donate" class="project-link">Donate Now</a>
-                </div>
-            </article>
+<?php if(!empty($projects)): ?>
 
-            <article class="project-card reveal">
-                <div class="project-media media-scholarships" aria-hidden="true">
-                    <div class="project-glow"></div>
-                </div>
-                <div class="project-content">
-                    <span class="project-chip">Scholarships</span>
-                    <h3>Student Scholarships</h3>
-                    <p>Empowering bright students through financial support and lifelong academic opportunity.</p>
-                    <div class="project-progress">
-                        <div class="progress-bar"><span style="width: 82%"></span></div>
-                        <div class="progress-meta">
-                            <span>Raised $82,000</span>
-                            <span>Goal $100,000</span>
-                        </div>
-                    </div>
-                    <a href="#donate" class="project-link">Donate Now</a>
-                </div>
-            </article>
+<?php foreach($projects as $project): ?>
 
-            <article class="project-card reveal">
-                <div class="project-media media-food" aria-hidden="true">
-                    <div class="project-glow"></div>
-                </div>
-                <div class="project-content">
-                    <span class="project-chip">Relief</span>
-                    <h3>Food Distribution</h3>
-                    <p>Delivering nutritious support and emergency care to vulnerable families and communities.</p>
-                    <div class="project-progress">
-                        <div class="progress-bar"><span style="width: 71%"></span></div>
-                        <div class="progress-meta">
-                            <span>Raised $71,000</span>
-                            <span>Goal $100,000</span>
-                        </div>
-                    </div>
-                    <a href="#donate" class="project-link">Donate Now</a>
-                </div>
-            </article>
+<article class="project-card">
 
-            <article class="project-card reveal">
-                <div class="project-media media-water" aria-hidden="true">
-                    <div class="project-glow"></div>
-                </div>
-                <div class="project-content">
-                    <span class="project-chip">Infrastructure</span>
-                    <h3>Water Projects</h3>
-                    <p>Providing sustainable water access to underserved communities through practical infrastructure.</p>
-                    <div class="project-progress">
-                        <div class="progress-bar"><span style="width: 68%"></span></div>
-                        <div class="progress-meta">
-                            <span>Raised $68,000</span>
-                            <span>Goal $100,000</span>
-                        </div>
-                    </div>
-                    <a href="#donate" class="project-link">Donate Now</a>
-                </div>
-            </article>
+    <div class="project-shine"></div>
 
-            <article class="project-card reveal">
-                <div class="project-media media-welfare" aria-hidden="true">
-                    <div class="project-glow"></div>
-                </div>
-                <div class="project-content">
-                    <span class="project-chip">Community</span>
-                    <h3>Community Welfare</h3>
-                    <p>Supporting families through care programs, social services, and community-led development.</p>
-                    <div class="project-progress">
-                        <div class="progress-bar"><span style="width: 75%"></span></div>
-                        <div class="progress-meta">
-                            <span>Raised $75,000</span>
-                            <span>Goal $100,000</span>
-                        </div>
-                    </div>
-                    <a href="#donate" class="project-link">Donate Now</a>
-                </div>
-            </article>
+    <div class="project-image">
+
+        <?php if(!empty($project['image'])): ?>
+
+        <img
+            src="<?php echo imageUrl('projects', $project['image']); ?>"
+            alt="<?php echo htmlspecialchars($project['title']); ?>">
+
+        <?php else: ?>
+
+        <img
+            src="assets/images/projects/default-project.webp"
+            alt="Project">
+
+        <?php endif; ?>
+
+        <div class="project-overlay"></div>
+
+        <div class="project-category">
+
+            <?php echo htmlspecialchars($project['title']); ?>
+
         </div>
+
     </div>
+
+    <div class="project-content">
+
+        <h3>
+
+            <?php echo htmlspecialchars($project['title']); ?>
+
+        </h3>
+
+        <p>
+
+            <?php echo nl2br(htmlspecialchars($project['short_description'])); ?>
+
+        </p>
+                <!-- ==========================
+             PROGRESS BAR
+        =========================== -->
+
+        <?php
+
+        $progress = 100;
+
+        ?>
+
+        <div class="project-progress">
+
+            <div class="progress-top">
+
+                <span>
+
+                    Progress
+
+                </span>
+
+                <strong>
+
+                    <?php echo $progress; ?>%
+
+                </strong>
+
+            </div>
+
+            <div class="progress-track">
+
+                <div
+                    class="progress-fill"
+                    style="width:<?php echo $progress; ?>%;">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ==========================
+             STATUS
+        =========================== -->
+
+        <div class="project-meta">
+
+            <span class="project-status">
+
+                <?php echo ucfirst(htmlspecialchars($project['status'])); ?>
+
+            </span>
+
+        </div>
+
+        <!-- ==========================
+             BUTTON
+        =========================== -->
+
+        <div class="project-footer">
+
+            <a
+                href="project.php?id=<?php echo $project['id']; ?>"
+                class="project-link">
+
+                Learn More
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</article>
+
+<?php endforeach; ?>
+
+<?php else: ?>
+
+<!-- ==========================
+     EMPTY STATE
+=========================== -->
+
+<article class="project-card empty-project">
+
+    <div class="project-icon">
+
+        <i class="fa-solid fa-hand-holding-heart"></i>
+
+    </div>
+
+    <h3>
+
+        Projects Coming Soon
+
+    </h3>
+
+    <p>
+
+        New welfare, education and humanitarian
+        projects will appear here after being
+        published from the Admin Panel.
+
+    </p>
+
+</article>
+
+<?php endif; ?>
+        </div>
+
+        <!-- ==========================================
+             PROJECTS CTA
+        =========================================== -->
+
+        <div class="projects-cta">
+
+            <div class="projects-cta-content">
+
+                <span class="projects-cta-subtitle">
+
+                    MAKE A DIFFERENCE
+
+                </span>
+
+                <h3>
+
+                    Together We Can Change More Lives
+
+                </h3>
+
+                <p>
+
+                    Every contribution supports education,
+                    humanitarian relief,
+                    healthcare,
+                    clean water,
+                    and sustainable community development.
+
+                </p>
+
+            </div>
+
+            <div class="projects-cta-actions">
+
+                <a href="#donate" class="btn-primary">
+
+                    Support Our Mission
+
+                </a>
+
+                <a href="projects-list.php" class="btn-secondary">
+
+                    View All Projects
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </section>

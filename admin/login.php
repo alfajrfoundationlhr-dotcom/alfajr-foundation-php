@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login | AL-FAJR FOUNDATION</title>
+    <title>Admin Login | <?= htmlspecialchars($foundationName) ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body {
@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="col-lg-4 col-md-6">
                 <div class="card p-4">
                     <h2 class="text-center mb-3">Admin Login</h2>
-                    <p class="text-muted text-center mb-4">AL-FAJR FOUNDATION</p>
+                    <p class="text-muted text-center mb-4"><?= htmlspecialchars($foundationName) ?></p>
                     <?php if (!empty($errors)): ?>
                         <div class="alert alert-danger"><?php echo htmlspecialchars($errors[0]); ?></div>
                     <?php endif; ?>

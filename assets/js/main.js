@@ -1,89 +1,346 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const toggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('.site-nav');
-    const heroContent = document.querySelector('.hero-content');
-    const heroVisual = document.querySelector('.hero-visual');
+/*==================================================
+AL FAJR FOUNDATION
+PREMIUM MAIN JS
+PART 1
+==================================================*/
 
-    if (toggle && nav) {
-        toggle.addEventListener('click', () => {
-            const isOpen = nav.classList.toggle('is-open');
-            toggle.setAttribute('aria-expanded', String(isOpen));
-        });
+document.addEventListener("DOMContentLoaded", function () {
 
-        document.addEventListener('click', (event) => {
-            const isClickInside = toggle.contains(event.target) || nav.contains(event.target);
-            if (!isClickInside && nav.classList.contains('is-open')) {
-                nav.classList.remove('is-open');
-                toggle.setAttribute('aria-expanded', 'false');
+    /*=========================================
+      SCROLL TO TOP BUTTON
+    =========================================*/
+
+    const scrollBtn = document.getElementById("scrollTopBtn");
+
+    if (scrollBtn) {
+
+        window.addEventListener("scroll", function () {
+
+            if (window.scrollY > 400) {
+
+                scrollBtn.classList.add("show");
+
+            } else {
+
+                scrollBtn.classList.remove("show");
+
             }
+
         });
 
-        nav.querySelectorAll('a').forEach((link) => {
-            link.addEventListener('click', () => {
-                nav.classList.remove('is-open');
-                toggle.setAttribute('aria-expanded', 'false');
+        scrollBtn.addEventListener("click", function () {
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: "smooth"
+
             });
+
         });
+
     }
 
-    if (heroContent && heroVisual) {
-        window.setTimeout(() => {
-            heroContent.classList.add('is-visible');
-            heroVisual.classList.add('is-visible');
-        }, 120);
+    /*=========================================
+      SMOOTH SCROLL
+    =========================================*/
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+
+        anchor.addEventListener("click", function (e) {
+
+            const target = document.querySelector(this.getAttribute("href"));
+
+            if (!target) return;
+
+            e.preventDefault();
+
+            target.scrollIntoView({
+
+                behavior: "smooth",
+
+                block: "start"
+
+            });
+
+        });
+
+    });
+
+});
+/*==================================================
+PART 2
+MOBILE MENU • STICKY HEADER • ACTIVE NAVIGATION
+==================================================*/
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /*=========================================
+      MOBILE MENU
+    =========================================*/
+
+    const menuBtn = document.querySelector(".menu-toggle");
+
+    const navMenu = document.querySelector(".site-nav");
+
+    if (menuBtn && navMenu) {
+
+        menuBtn.addEventListener("click", function () {
+
+            menuBtn.classList.toggle("active");
+
+            navMenu.classList.toggle("is-open");
+
+        });
+
+        document.querySelectorAll(".site-nav a").forEach(link => {
+
+            link.addEventListener("click", function () {
+
+                menuBtn.classList.remove("active");
+
+                navMenu.classList.remove("is-open");
+
+            });
+
+        });
+
     }
 
-    const scrollIndicator = document.querySelector('.hero-scroll');
-    if (scrollIndicator) {
-        window.setTimeout(() => {
-            scrollIndicator.classList.add('is-visible');
-        }, 500);
+
+    /*=========================================
+      STICKY HEADER
+    =========================================*/
+
+    const header = document.querySelector("header");
+
+    if (header) {
+
+        window.addEventListener("scroll", function () {
+
+            if (window.scrollY > 80) {
+
+                header.classList.add("sticky");
+
+            } else {
+
+                header.classList.remove("sticky");
+
+            }
+
+        });
+
     }
 
-    const revealItems = document.querySelectorAll('.reveal');
-    if (revealItems.length) {
-        const observer = new IntersectionObserver((entries, obs) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    obs.unobserve(entry.target);
+
+    /*=========================================
+      ACTIVE MENU
+    =========================================*/
+
+    const sections = document.querySelectorAll("section[id]");
+
+    const navLinks = document.querySelectorAll(".nav-links a");
+
+    function activateMenu() {
+
+        let current = "";
+
+        sections.forEach(section => {
+
+            const top = section.offsetTop - 120;
+
+            const height = section.offsetHeight;
+
+            if (window.scrollY >= top &&
+                window.scrollY < top + height) {
+
+                current = section.getAttribute("id");
+
+            }
+
+        });
+
+        navLinks.forEach(link => {
+
+            link.classList.remove("active");
+
+            if (link.getAttribute("href") === "#" + current) {
+
+                link.classList.add("active");
+
+            }
+
+        });
+
+    }
+
+    window.addEventListener("scroll", activateMenu);
+
+    activateMenu();
+
+});
+/*==================================================
+PART 3
+SCROLL REVEAL • COUNTER • PERFORMANCE
+==================================================*/
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /*=========================================
+      SCROLL REVEAL
+    =========================================*/
+
+    const revealItems = document.querySelectorAll(
+
+        ".hero-content,\
+         .hero-visual,\
+         .about-card,\
+         .institution-card,\
+         .project-card,\
+         .media-card,\
+         .contact-card,\
+         .footer-column"
+
+    );
+
+    const revealObserver = new IntersectionObserver(function (entries) {
+
+        entries.forEach(function (entry) {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("show");
+
+            }
+
+        });
+
+    }, {
+
+        threshold: 0.15
+
+    });
+
+    revealItems.forEach(function (item) {
+
+        item.classList.add("reveal");
+
+        revealObserver.observe(item);
+
+    });
+
+
+    /*=========================================
+      HERO COUNTER
+    =========================================*/
+
+    const counters = document.querySelectorAll(".stat-number");
+
+    let counterStarted = false;
+
+    function startCounter() {
+
+        if (counterStarted) return;
+
+        counterStarted = true;
+
+        counters.forEach(function (counter) {
+
+            const original = counter.innerText;
+
+            const number = parseInt(original.replace(/\D/g, ""));
+
+            if (isNaN(number)) return;
+
+            let current = 0;
+
+            const increment = Math.max(1, Math.ceil(number / 80));
+
+            const timer = setInterval(function () {
+
+                current += increment;
+
+                if (current >= number) {
+
+                    current = number;
+
+                    clearInterval(timer);
+
                 }
-            });
-        }, { threshold: 0.15 });
 
-        revealItems.forEach((item) => observer.observe(item));
+                counter.innerText = original.replace(/\d[\d,]*/, current);
+
+            }, 20);
+
+        });
+
     }
 
-    const counters = document.querySelectorAll('.stat-card strong');
-    if (counters.length) {
-        const counterObserver = new IntersectionObserver((entries, obs) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
+    const heroStats = document.querySelector(".hero-stats");
 
-                const el = entry.target;
-                const target = parseInt(el.getAttribute('data-count'), 10);
-                const suffix = target >= 1000 ? '+' : '';
-                let current = 0;
+    if (heroStats) {
 
-                const duration = 900;
-                const startTime = performance.now();
+        const counterObserver = new IntersectionObserver(function (entries) {
 
-                const animate = (time) => {
-                    const progress = Math.min((time - startTime) / duration, 1);
-                    current = Math.floor(progress * target);
-                    el.textContent = `${current}${suffix}`;
-                    if (progress < 1) {
-                        requestAnimationFrame(animate);
-                    } else {
-                        el.textContent = `${target}${suffix}`;
-                    }
-                };
+            entries.forEach(function (entry) {
 
-                requestAnimationFrame(animate);
-                obs.unobserve(el);
+                if (entry.isIntersecting) {
+
+                    startCounter();
+
+                }
+
             });
-        }, { threshold: 0.4 });
 
-        counters.forEach((counter) => counterObserver.observe(counter));
+        }, {
+
+            threshold: 0.4
+
+        });
+
+        counterObserver.observe(heroStats);
+
     }
+
+
+    /*=========================================
+      IMAGE FADE-IN
+    =========================================*/
+
+    const images = document.querySelectorAll("img");
+
+    images.forEach(function (img) {
+
+        img.addEventListener("load", function () {
+
+            img.classList.add("loaded");
+
+        });
+
+    });
+
+
+    /*=========================================
+      PERFORMANCE
+    =========================================*/
+
+    let ticking = false;
+
+    window.addEventListener("scroll", function () {
+
+        if (!ticking) {
+
+            window.requestAnimationFrame(function () {
+
+                ticking = false;
+
+            });
+
+            ticking = true;
+
+        }
+
+    });
+
 });

@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/config.php';
+
 /**
  * Escape HTML Output
  */
@@ -427,7 +429,7 @@ function imageUrl(
         return 'assets/images/no-image.png';
     }
 
-    return 'uploads/'
+    return UPLOAD_URL
         . trim($folder, '/')
         . '/'
         . rawurlencode($file);
@@ -715,4 +717,143 @@ function dd(
 function appVersion(): string
 {
     return '1.0.0';
+}
+
+/**
+ * Fetch active institutions
+ */
+function getInstitutions(): array
+{
+    global $pdo;
+    if (!$pdo) return [];
+    try {
+        $stmt = $pdo->query("
+            SELECT id, name, name AS title, slug, category, short_description, description, image, featured, status, display_order, display_order AS sort_order
+            FROM institutions
+            WHERE status = 'active'
+            ORDER BY display_order ASC, id DESC
+        ");
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Throwable $e) {
+        error_log($e->getMessage());
+        return [];
+    }
+}
+
+/**
+ * Fetch active projects
+ */
+function getProjects(int $limit = 0): array
+{
+    global $pdo;
+    if (!$pdo) return [];
+    try {
+        $sql = "
+            SELECT id, title, slug, short_description, description, image, featured, status, display_order
+            FROM projects
+            WHERE status = 'active'
+            ORDER BY display_order ASC, id DESC
+        ";
+        if ($limit > 0) {
+            $sql .= " LIMIT " . (int)$limit;
+        }
+        $stmt = $pdo->query($sql);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Throwable $e) {
+        error_log($e->getMessage());
+        return [];
+    }
+}
+
+/**
+ * Fetch media gallery items
+ */
+function getMedia(int $limit = 0): array
+{
+    global $pdo;
+    if (!$pdo) return [];
+    try {
+        $sql = "
+            SELECT id, title, media_type, file_path AS image, video_link
+            FROM media
+            ORDER BY id DESC
+        ";
+        if ($limit > 0) {
+            $sql .= " LIMIT " . (int)$limit;
+        }
+        $stmt = $pdo->query($sql);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Throwable $e) {
+        error_log($e->getMessage());
+        return [];
+    }
+}
+
+/**
+ * Fetch active donation options
+ */
+function getDonations(): array
+{
+    global $pdo;
+    if (!$pdo) return [];
+    try {
+        $stmt = $pdo->query("
+            SELECT id, title, slug, image, short_description, description, bank_name, account_title, account_number, iban, featured, status, display_order
+            FROM donations
+            WHERE status = 'active'
+            ORDER BY display_order ASC, id DESC
+        ");
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Throwable $e) {
+        error_log($e->getMessage());
+        return [];
+    }
+}
+
+/**
+ * Fetch active news articles
+ */
+function getNews(int $limit = 0): array
+{
+    global $pdo;
+    if (!$pdo) return [];
+    try {
+        $sql = "
+            SELECT id, title, slug, short_description, description, image, featured, status, display_order, created_at
+            FROM news
+            WHERE status = 'published'
+            ORDER BY display_order ASC, id DESC
+        ";
+        if ($limit > 0) {
+            $sql .= " LIMIT " . (int)$limit;
+        }
+        $stmt = $pdo->query($sql);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Throwable $e) {
+        error_log($e->getMessage());
+        return [];
+    }
+}
+
+/**
+ * Fetch a page by slug
+ */
+function getPageBySlug(string $slug): ?array
+{
+    global $pdo;
+    if (!$pdo) return null;
+    try {
+        $stmt = $pdo->prepare("
+            SELECT id, title, slug, content, status
+            FROM pages
+            WHERE slug = ? AND status = 'published'
+            LIMIT 1
+        ");
+        $stmt->execute([$slug]);
+        $page = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $page ?: null;
+    } catch (Throwable $e) {
+        error_log($e->getMessage());
+        return null;
+    }
 }

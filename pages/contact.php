@@ -1,115 +1,332 @@
-<?php
-$contact_info = [
-    [
-        'label' => 'Office Address',
-        'value' => 'AL-FAJR FOUNDATION, 123 Islamic Avenue, City Center, Lagos',
-        'icon' => '⌂'
-    ],
-    [
-        'label' => 'Phone',
-        'value' => '+234 800 000 0000',
-        'icon' => '☎'
-    ],
-    [
-        'label' => 'WhatsApp',
-        'value' => '+234 800 000 0000',
-        'icon' => '✆'
-    ],
-    [
-        'label' => 'Email',
-        'value' => 'info@alfajrfoundation.org',
-        'icon' => '✉'
-    ],
-    [
-        'label' => 'Office Hours',
-        'value' => 'Mon - Fri: 9:00 AM - 5:00 PM',
-        'icon' => '⏰'
-    ]
-];
 
-$social_links = [
-    ['name' => 'Facebook', 'url' => '#', 'icon' => 'f'],
-    ['name' => 'X', 'url' => '#', 'icon' => 'x'],
-    ['name' => 'YouTube', 'url' => '#', 'icon' => '▶']
-];
-?>
 
-<section id="contact" class="contact-section">
+<!-- ===================================================
+ CONTACT SECTION
+=================================================== -->
+
+<section class="contact-section" id="contact">
+
+    <div class="contact-light one"></div>
+
+    <div class="contact-light two"></div>
+
     <div class="container">
-        <div class="contact-intro reveal">
-            <span class="about-badge contact-badge">GET IN TOUCH</span>
-            <h2>We'd Love to Hear From You</h2>
+
+        <!-- ===========================
+             SECTION HEADING
+        ============================ -->
+
+        <div class="section-heading">
+
+            <span class="section-subtitle">
+
+                CONTACT US
+
+            </span>
+
+            <h2>
+
+                Let's Build
+
+                <span>Hope Together</span>
+
+            </h2>
+
+            <div class="heading-divider"></div>
+
             <p>
-                Contact AL-FAJR FOUNDATION for education, welfare projects, partnerships, donations, or general inquiries.
+
+                We'd love to hear from you.
+                Reach us for donations,
+                partnerships,
+                volunteering,
+                or any questions.
+
             </p>
+
         </div>
+
+        <!-- ===========================
+             CONTACT GRID
+        ============================ -->
 
         <div class="contact-grid">
-            <div class="contact-card contact-info reveal">
-                <h3>Contact Information</h3>
-                <div class="contact-list">
-                    <?php foreach ($contact_info as $item): ?>
-                        <div class="contact-item">
-                            <div class="contact-icon" aria-hidden="true"><?php echo htmlspecialchars($item['icon']); ?></div>
-                            <div>
-                                <strong><?php echo htmlspecialchars($item['label']); ?></strong>
-                                <p><?php echo htmlspecialchars($item['value']); ?></p>
-                            </div>
-                        </div>
-                    <?php endforeach; ?>
+
+            <!-- LEFT -->
+
+            <div class="contact-info">
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+
+                            Address
+
+                        </h3>
+
+                        <p>
+
+                            <?php
+
+                            echo htmlspecialchars(
+                                $foundationAddress
+                                ?: 'Address Coming Soon'
+                            );
+
+                            ?>
+
+                        </p>
+
+                    </div>
+
                 </div>
 
-                <div class="social-links">
-                    <?php foreach ($social_links as $link): ?>
-                        <a href="<?php echo htmlspecialchars($link['url']); ?>" aria-label="<?php echo htmlspecialchars($link['name']); ?>">
-                            <?php echo htmlspecialchars($link['icon']); ?>
+                <div class="contact-card">
+
+                    <div class="contact-icon">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+
+                            Phone
+
+                        </h3>
+
+                        <p>
+
+                            <?php
+
+                            echo htmlspecialchars(
+                                $foundationPhone
+                                ?: '+92 XXX XXXXXXX'
+                            );
+
+                            ?>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h3>
+
+                            Email
+
+                        </h3>
+
+                        <p>
+
+                            <?php
+
+                            echo htmlspecialchars(
+                                $foundationEmail
+                                ?: 'info@example.com'
+                            );
+
+                            ?>
+
+                        </p>
+
+                    </div>
+
+                </div>
+                                <!-- ===========================
+                     SOCIAL LINKS
+                ============================ -->
+
+                <div class="contact-social">
+
+                    <?php if (!empty($facebook)) : ?>
+                        <a href="<?php echo htmlspecialchars($facebook); ?>" target="_blank">
+                            <i class="fa-brands fa-facebook-f"></i>
                         </a>
-                    <?php endforeach; ?>
+                    <?php endif; ?>
+
+                    <?php if (!empty($instagram)) : ?>
+                        <a href="<?php echo htmlspecialchars($instagram); ?>" target="_blank">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                    <?php endif; ?>
+
+                    <?php if (!empty($youtube)) : ?>
+                        <a href="<?php echo htmlspecialchars($youtube); ?>" target="_blank">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    <?php endif; ?>
+
+                    <?php if (!empty($twitter)) : ?>
+                        <a href="<?php echo htmlspecialchars($twitter); ?>" target="_blank">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+                    <?php endif; ?>
+
                 </div>
+
             </div>
 
-            <div class="contact-card contact-form reveal">
-                <h3>Send a Message</h3>
-                <form method="post" action="contact-submit.php">
-                    <div class="form-row">
+            <!-- RIGHT -->
+
+            <div class="contact-form-wrapper">
+
+                <form
+                    class="contact-form"
+                    action="contact-submit.php"
+                    method="post">
+
+                    <div class="form-group">
+
                         <label>
-                            <span>Full Name</span>
-                            <input type="text" name="name" placeholder="Your full name" />
+
+                            Full Name
+
                         </label>
-                        <label>
-                            <span>Email</span>
-                            <input type="email" name="email" placeholder="your@email.com" />
-                        </label>
+
+                        <input
+                            type="text"
+                            name="name"
+                            required>
+
                     </div>
 
-                    <div class="form-row">
+                    <div class="form-group">
+
                         <label>
-                            <span>Phone</span>
-                            <input type="tel" name="phone" placeholder="Your phone number" />
+
+                            Email Address
+
                         </label>
-                        <label>
-                            <span>Subject</span>
-                            <input type="text" name="subject" placeholder="How can we help?" />
-                        </label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            required>
+
                     </div>
 
-                    <label>
-                        <span>Message</span>
-                        <textarea name="message" rows="5" placeholder="Write your message here..."></textarea>
-                    </label>
+                    <div class="form-group">
 
-                    <button type="submit" class="contact-submit">Send Message</button>
+                        <label>
+
+                            Subject
+
+                        </label>
+
+                        <input
+                            type="text"
+                            name="subject"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+
+                            Message
+
+                        </label>
+
+                        <textarea
+                            name="message"
+                            rows="6"
+                            required></textarea>
+
+                    </div>
+
+                    <div class="contact-buttons">
+
+                        <button
+                            type="submit"
+                            class="btn-primary">
+
+                            Send Message
+
+                        </button>
+
+                        <?php if (!empty($foundationWhatsapp)) : ?>
+                            <a
+                                class="btn-secondary"
+                                target="_blank"
+                                href="https://wa.me/<?php echo preg_replace('/[^0-9]/','',$foundationWhatsapp); ?>">
+
+                                WhatsApp
+
+                            </a>
+                        <?php elseif (!empty($foundationPhone)) : ?>
+                            <a
+                                class="btn-secondary"
+                                target="_blank"
+                                href="https://wa.me/<?php echo preg_replace('/[^0-9]/','',$foundationPhone); ?>">
+
+                                WhatsApp
+
+                            </a>
+                        <?php endif; ?>
+
+                    </div>
+
                 </form>
+
             </div>
+
         </div>
 
-        <div class="map-placeholder reveal">
-            <div class="map-overlay"></div>
-            <div class="map-content">
-                <span class="contact-badge">MAP</span>
-                <h3>Google Map Placeholder</h3>
-                <p>Future dynamic embed for office location and directions.</p>
-            </div>
+        <!-- ===========================
+             GOOGLE MAP
+        ============================ -->
+
+        <div class="contact-map">
+
+            <?php
+
+            if(!empty($googleMapUrl)){
+
+                echo $googleMapUrl;
+
+            }else{
+
+                ?>
+
+                <div class="map-placeholder">
+
+                    Google Map will appear here after
+                    adding the Embed Code from the
+                    Admin Panel.
+
+                </div>
+
+                <?php
+
+            }
+
+            ?>
+
         </div>
+
     </div>
+
 </section>

@@ -1,0 +1,15 @@
+-- Migration: Fix Settings Table Columns
+-- Reversible: Yes (ALTER TABLE settings DROP COLUMN ...)
+
+USE alfajr_foundation_admin;
+
+ALTER TABLE settings
+MODIFY COLUMN id INT UNSIGNED AUTO_INCREMENT,
+ADD COLUMN urdu_name VARCHAR(255) DEFAULT NULL AFTER foundation_name,
+ADD COLUMN registration_number VARCHAR(100) DEFAULT NULL AFTER tagline,
+ADD COLUMN registration_date DATE DEFAULT NULL AFTER registration_number,
+MODIFY COLUMN office_address TEXT DEFAULT NULL,
+ADD COLUMN website VARCHAR(255) DEFAULT NULL AFTER email,
+ADD COLUMN footer_copyright TEXT DEFAULT NULL AFTER google_map_url,
+ADD COLUMN created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP AFTER footer_copyright,
+MODIFY COLUMN updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP;

@@ -4,7 +4,7 @@
     <div class="text-center py-4 border-bottom border-secondary">
 
         <h4 class="fw-bold text-warning mb-1">
-            AL-FAJR
+            <?= htmlspecialchars($foundationName) ?>
         </h4>
 
         <small class="text-light">
@@ -16,7 +16,7 @@
     <!-- Navigation -->
     <div class="list-group list-group-flush">
 
-        <a href="index.php"
+        <a href="dashboard.php"
            class="list-group-item list-group-item-action bg-dark text-white border-secondary">
 
             <i class="fas fa-gauge-high me-2"></i>

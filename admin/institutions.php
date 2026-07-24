@@ -7,12 +7,38 @@ require_once __DIR__ . '/includes/functions.php';
 
 require_login();
 
-$stmt = $pdo->query("
-    SELECT *
-    FROM institutions
-    ORDER BY display_order ASC, id DESC
-");
+$search = trim($_GET['search'] ?? '');
 
+$sql = "
+    SELECT
+        id,
+        name,
+        slug,
+        category,
+        short_description,
+        image,
+        featured,
+        status,
+        display_order,
+        created_at
+    FROM institutions
+";
+
+$params = [];
+
+if ($search !== '') {
+    $sql .= " WHERE name LIKE :search OR category LIKE :search ";
+    $params[':search'] = '%' . $search . '%';
+}
+
+$sql .= "
+    ORDER BY
+        display_order ASC,
+        id DESC
+";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute($params);
 $institutions = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 require_once __DIR__ . '/includes/header.php';
@@ -21,150 +47,124 @@ require_once __DIR__ . '/includes/sidebar.php';
 
 <div class="col-lg-10 col-md-9 p-4">
     <div class="container-fluid">
-
-    <div class="d-flex justify-content-between align-items-center mb-4">
-
-        <div>
-
-            <h2>Institutions</h2>
-
-            <p class="text-muted mb-0">
-
-                Manage all institutions.
-
-            </p>
-
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2>Institutions</h2>
+                <p class="text-muted mb-0">Manage all educational institutions, categories and statuses.</p>
+            </div>
+            <a href="institution-add.php" class="btn btn-warning text-dark fw-bold">
+                <i class="bi bi-plus-circle"></i> Add Institution
+            </a>
         </div>
 
-        <a
-            href="institution-add.php"
-            class="btn btn-primary">
-
-            <i class="bi bi-plus-circle"></i>
-
-            Add Institution
-
-        </a>
-
-    </div>
-
-    <?php if (hasFlash()) :
-        $flash = getFlash();
-    ?>
-        <div class="alert alert-<?= e($flash['type']); ?> alert-dismissible fade show" role="alert">
-            <?= e($flash['message']); ?>
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    <?php endif; ?>
-
-    <div class="card shadow-sm border-0">
-
-        <div class="card-body table-responsive">
-
-            <table class="table table-bordered table-hover align-middle">
-
-                <thead class="table-light">
-
-                    <tr>
-
-                        <th width="90">Image</th>
-                        <th>Name</th>
-                        <th>Category</th>
-                        <th>Status</th>
-                        <th>Featured</th>
-                        <th>Display Order</th>
-                        <th width="170" class="text-center">Actions</th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody>
-                    <?php if (empty($institutions)) : ?>
-
-                        <tr>
-
-                            <td colspan="7" class="text-center text-muted py-4">
-
-                                No institutions found.
-
-                            </td>
-
-                        </tr>
-
-                    <?php else : ?>
-
-                        <?php foreach ($institutions as $institution) : ?>
-
-                            <tr>
-
-                                <td>
-                                    <?php if (!empty($institution['image'])) : ?>
-                                        <img src="uploads/institutions/<?= e($institution['image']); ?>" alt="<?= e($institution['name']); ?>" class="img-fluid rounded" style="max-height: 60px; object-fit: cover;">
-                                    <?php else : ?>
-                                        <span class="text-muted">No image</span>
-                                    <?php endif; ?>
-                                </td>
-
-                                <td>
-                                    <strong><?= e($institution['name']); ?></strong>
-                                </td>
-
-                                <td>
-                                    <?= e($institution['category']); ?>
-                                </td>
-
-                                <td>
-                                    <?php if (($institution['status'] ?? 'active') === 'active') : ?>
-                                        <span class="badge bg-success">Active</span>
-                                    <?php else : ?>
-                                        <span class="badge bg-secondary">Inactive</span>
-                                    <?php endif; ?>
-                                </td>
-
-                                <td>
-                                    <?php if (!empty($institution['featured'])) : ?>
-                                        <span class="badge bg-warning text-dark">Featured</span>
-                                    <?php else : ?>
-                                        <span class="badge bg-light text-dark">Normal</span>
-                                    <?php endif; ?>
-                                </td>
-
-                                <td>
-                                    <?= (int) ($institution['display_order'] ?? 0); ?>
-                                </td>
-
-                                <td class="text-center">
-                                    <a href="institution-edit.php?id=<?= (int) $institution['id']; ?>" class="btn btn-sm btn-warning">
-                                        <i class="bi bi-pencil-square"></i>
-                                        Edit
-                                    </a>
-
-                                    <form method="post" action="institution-delete.php" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this institution?');">
-                                        <input type="hidden" name="id" value="<?= (int) $institution['id']; ?>">
-                                        <?= csrf_field(); ?>
-                                        <button type="submit" class="btn btn-sm btn-danger">
-                                            <i class="bi bi-trash"></i>
-                                            Delete
-                                        </button>
-                                    </form>
-                                </td>
-
-                            </tr>
-
-                        <?php endforeach; ?>
-
+        <div class="card shadow-sm border-0 rounded-4 mb-4">
+            <div class="card-body p-4">
+                <form method="get" class="row g-2 align-items-end">
+                    <div class="col-md-8">
+                        <label class="form-label fw-semibold">Search Institutions</label>
+                        <input type="text" name="search" class="form-control" placeholder="Search by name or category..." value="<?= htmlspecialchars($search); ?>">
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-dark w-100">
+                            <i class="bi bi-search"></i> Search
+                        </button>
+                    </div>
+                    <?php if ($search !== '') : ?>
+                        <div class="col-12 mt-2">
+                            <a href="institutions.php" class="btn btn-sm btn-outline-secondary">Reset Search</a>
+                        </div>
                     <?php endif; ?>
-                </tbody>
-
-            </table>
-
+                </form>
+            </div>
         </div>
 
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-body p-4">
+                <?php if (!empty($institutions)) : ?>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th style="width:70px;">Image</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Short Description</th>
+                                    <th class="text-center">Featured</th>
+                                    <th class="text-center">Status</th>
+                                    <th class="text-center">Order</th>
+                                    <th style="width:170px;" class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($institutions as $item) : ?>
+                                    <tr>
+                                        <td>
+                                            <?php if (!empty($item['image'])) : ?>
+                                                <img src="uploads/institutions/<?= rawurlencode($item['image']); ?>" alt="<?= htmlspecialchars($item['name']); ?>" class="img-fluid rounded-3" style="width:70px;height:50px;object-fit:cover;">
+                                            <?php else : ?>
+                                                <div class="rounded-3 bg-light border d-flex align-items-center justify-content-center" style="width:70px;height:50px;">
+                                                    <i class="fas fa-image text-muted"></i>
+                                                </div>
+                                            <?php endif; ?>
+                                        </td>
+                                        <td>
+                                            <div class="fw-semibold text-dark">
+                                                <?= htmlspecialchars($item['name']); ?>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-secondary"><?= htmlspecialchars($item['category']); ?></span>
+                                        </td>
+                                        <td style="max-width:250px;">
+                                            <div class="text-truncate">
+                                                <?= htmlspecialchars($item['short_description'] ?? ''); ?>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <?php if ($item['featured']) : ?>
+                                                <span class="badge bg-success">Yes</span>
+                                            <?php else : ?>
+                                                <span class="badge bg-light text-dark border">No</span>
+                                            <?php endif; ?>
+                                        </td>
+                                        <td class="text-center">
+                                            <?php if ($item['status'] === 'active') : ?>
+                                                <span class="badge bg-success">Active</span>
+                                            <?php else : ?>
+                                                <span class="badge bg-danger">Inactive</span>
+                                            <?php endif; ?>
+                                        </td>
+                                        <td class="text-center">
+                                            <?= (int)$item['display_order']; ?>
+                                        </td>
+                                        <td class="text-end">
+                                            <a href="institution-edit.php?id=<?= (int)$item['id']; ?>" class="btn btn-sm btn-outline-primary">Edit</a>
+                                            <form method="post" action="institution-delete.php" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this institution?');">
+                                                <?= csrf_field(); ?>
+                                                <input type="hidden" name="id" value="<?= (int)$item['id']; ?>">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                <?php else : ?>
+                    <div class="text-center py-5 bg-light border rounded-4">
+                        <div class="mb-3">
+                            <i class="bi bi-building fa-3x text-warning"></i>
+                        </div>
+                        <h4 class="fw-bold text-dark">No institutions found</h4>
+                        <p class="text-muted">There are no institutions available yet.</p>
+                        <a href="institution-add.php" class="btn btn-warning text-dark fw-bold">
+                            <i class="fas fa-plus me-2"></i>Add Institution
+                        </a>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </div>
     </div>
-
-</div>
-
 </div>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

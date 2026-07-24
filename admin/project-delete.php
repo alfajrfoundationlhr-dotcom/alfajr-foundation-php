@@ -8,7 +8,13 @@ require_once __DIR__ . '/includes/functions.php';
 
 require_login();
 
-$id = (int) ($_POST['id'] ?? $_GET['id'] ?? 0);
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    redirect('projects.php');
+}
+
+verify_csrf();
+
+$id = (int) ($_POST['id'] ?? 0);
 
 if ($id <= 0) {
 

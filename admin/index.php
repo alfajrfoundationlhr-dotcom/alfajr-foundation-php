@@ -2,6 +2,9 @@
 require_once __DIR__ . '/includes/db.php';
 require_login();
 
+header('Location: dashboard.php', true, 301);
+exit;
+
 $stmt = $pdo->query('SELECT COUNT(*) AS total FROM projects');
 $projects_count = (int) $stmt->fetchColumn();
 
@@ -14,11 +17,8 @@ $media_count = (int) $stmt->fetchColumn();
 $stmt = $pdo->query('SELECT COUNT(*) AS total FROM messages');
 $messages_count = (int) $stmt->fetchColumn();
 
-$stmt = $pdo->prepare('SELECT foundation_name, tagline FROM settings ORDER BY id DESC LIMIT 1');
-$stmt->execute();
-$settings = $stmt->fetch();
-$foundation_name = $settings['foundation_name'] ?? 'AL-FAJR FOUNDATION';
-$tagline = $settings['tagline'] ?? 'Serving Humanity Through Education and Welfare';
+$foundation_name = $foundationName;
+$tagline = $foundationTagline;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -117,9 +117,9 @@ $tagline = $settings['tagline'] ?? 'Serving Humanity Through Education and Welfa
                         <div class="card p-4">
                             <h5 class="mb-3">Quick Actions</h5>
                             <div class="d-flex flex-wrap gap-2">
-                                <a href="projects.php?action=add" class="btn btn-gold">Add Project</a>
-                                <a href="media.php?action=add" class="btn btn-outline-dark">Upload Media</a>
-                                <a href="donation.php" class="btn btn-outline-dark">Donation Settings</a>
+                                <a href="project-add.php" class="btn btn-gold">Add Project</a>
+                                <a href="media-add.php" class="btn btn-outline-dark">Upload Media</a>
+                                <a href="donations.php" class="btn btn-outline-dark">Donation Settings</a>
                                 <a href="settings.php" class="btn btn-outline-dark">Website Settings</a>
                             </div>
                         </div>

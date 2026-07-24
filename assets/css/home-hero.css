@@ -1,0 +1,1266 @@
+/*==================================================
+ AL FAJR FOUNDATION
+ PREMIUM HERO 5.0
+ PART 1
+==================================================*/
+
+/*==============================
+ HERO SECTION
+==============================*/
+/*====================================================
+ MORNING LIGHT SYSTEM
+ Premium Hero V6
+====================================================*/
+
+.home-hero{
+
+    position:relative;
+    overflow:hidden;
+
+}
+
+/*---------------------------
+ Golden Sunrise
+---------------------------*/
+
+.home-hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:-15%;
+
+    top:-20%;
+
+    width:900px;
+
+    height:900px;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+
+            circle,
+
+            rgba(255,220,120,.55) 0%,
+
+            rgba(255,210,90,.32) 18%,
+
+            rgba(255,215,100,.12) 42%,
+
+            transparent 75%
+
+        );
+
+    filter:blur(35px);
+
+    animation:
+
+        sunriseGlow 14s ease-in-out infinite;
+
+    pointer-events:none;
+
+}
+
+/*---------------------------
+ Light Rays
+---------------------------*/
+
+.home-hero::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        repeating-linear-gradient(
+
+            -28deg,
+
+            rgba(255,235,170,.08) 0px,
+
+            rgba(255,235,170,.08) 3px,
+
+            transparent 3px,
+
+            transparent 110px
+
+        );
+
+    opacity:.30;
+
+    animation:
+
+        raysMove 28s linear infinite;
+
+    pointer-events:none;
+
+}
+/*====================================================
+ Floating Lights
+====================================================*/
+
+.hero-light{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    filter:blur(60px);
+
+    opacity:.55;
+
+    pointer-events:none;
+
+}
+
+.hero-light.one{
+
+    width:260px;
+    height:260px;
+
+    background:#ffe59d;
+
+    left:12%;
+
+    top:18%;
+
+    animation:floatLight1 18s ease-in-out infinite;
+
+}
+
+.hero-light.two{
+
+    width:180px;
+    height:180px;
+
+    background:#fff2c4;
+
+    right:8%;
+
+    top:30%;
+
+    animation:floatLight2 22s ease-in-out infinite;
+
+}
+
+.hero-light.three{
+
+    width:220px;
+    height:220px;
+
+    background:#fff6da;
+
+    bottom:8%;
+
+    left:45%;
+
+    animation:floatLight3 20s ease-in-out infinite;
+
+}
+/*====================================================
+ Premium Animation
+====================================================*/
+
+@keyframes sunriseGlow{
+
+0%,100%{
+
+transform:
+
+translate(0,0)
+scale(1);
+
+opacity:.55;
+
+}
+
+50%{
+
+transform:
+
+translate(35px,20px)
+scale(1.08);
+
+opacity:.72;
+
+}
+
+}
+
+@keyframes raysMove{
+
+from{
+
+background-position:0 0;
+
+}
+
+to{
+
+background-position:700px 0;
+
+}
+
+}
+
+@keyframes floatLight1{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-28px);
+
+}
+
+}
+
+@keyframes floatLight2{
+
+0%,100%{
+
+transform:translateX(0);
+
+}
+
+50%{
+
+transform:translateX(-35px);
+
+}
+
+}
+
+@keyframes floatLight3{
+
+0%,100%{
+
+transform:translate(0,0);
+
+}
+
+50%{
+
+transform:translate(18px,-22px);
+
+}
+
+}
+
+.home-hero{
+
+    position:relative;
+
+    overflow:hidden;
+
+    min-height:100vh;
+
+    display:flex;
+
+    align-items:center;
+
+    background:
+        radial-gradient(circle at top left,
+        rgba(201,162,39,.12),
+        transparent 28%),
+
+        radial-gradient(circle at bottom right,
+        rgba(7,26,54,.08),
+        transparent 35%),
+
+        linear-gradient(
+            135deg,
+            #fffefc 0%,
+            #fbf7ef 45%,
+            #f6efe2 100%
+        );
+
+}
+
+/*==============================
+ BACKGROUND
+==============================*/
+
+.hero-background{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    opacity:.08;
+
+    background-image:
+
+        linear-gradient(
+            rgba(201,162,39,.15) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(201,162,39,.15) 1px,
+            transparent 1px
+        );
+
+    background-size:70px 70px;
+
+}
+
+/*==============================
+ OVERLAY
+==============================*/
+
+.hero-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        radial-gradient(circle at center,
+        transparent 30%,
+        rgba(255,255,255,.25));
+
+    pointer-events:none;
+
+}
+
+/*==============================
+ CONTAINER
+==============================*/
+
+.hero-container{
+
+    position:relative;
+
+    z-index:5;
+
+    width:min(94%,1400px);
+
+    margin:auto;
+
+    padding-top:140px;
+
+    padding-bottom:90px;
+
+}
+
+/*==============================
+ GRID
+==============================*/
+
+.hero-grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+        1fr
+        0.95fr;
+
+    gap:90px;
+
+    align-items:center;
+
+}
+
+/*==============================
+ LEFT
+==============================*/
+
+.hero-content{
+
+    max-width:680px;
+
+}
+
+/*==============================
+ BADGE
+==============================*/
+
+.hero-badge{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:24px;
+
+    margin-bottom:42px;
+
+}
+
+/*==============================
+ LOGO
+==============================*/
+
+.hero-logo{
+
+    width:120px;
+
+    height:120px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #faf5ea
+        );
+
+    box-shadow:
+
+        0 22px 55px rgba(0,0,0,.12);
+
+}
+
+.hero-logo-image{
+
+    width:88px;
+
+    height:88px;
+
+    object-fit:contain;
+
+}
+
+/*==============================
+ BRAND
+==============================*/
+
+.hero-brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+.hero-brand-line{
+
+    width:60px;
+
+    height:2px;
+
+    background:var(--gold);
+
+    border-radius:999px;
+
+}
+
+.hero-brand-name{
+
+    font-size:.92rem;
+
+    letter-spacing:.35em;
+
+    font-weight:700;
+
+    color:var(--navy);
+
+}
+/*==================================================
+ PART 2
+ HERO TYPOGRAPHY
+==================================================*/
+
+/*==============================
+ ARABIC HADITH
+==============================*/
+
+.hero-hadith{
+
+    margin:0 0 18px;
+
+    direction:rtl;
+
+    unicode-bidi:isolate;
+
+    text-align:right;
+
+    font-family:
+
+        "Amiri",
+        "Noto Naskh Arabic",
+        serif;
+
+    font-size:clamp(2rem,3vw,2.9rem);
+
+    line-height:1.9;
+
+    font-weight:700;
+
+    color:var(--navy);
+
+    text-shadow:
+
+        0 2px 10px rgba(0,0,0,.04);
+
+}
+
+/*==============================
+ URDU
+==============================*/
+
+.hero-urdu{
+
+    margin:0 0 42px;
+
+    direction:rtl;
+
+    unicode-bidi:isolate;
+
+    text-align:right;
+
+    font-family:
+
+        "Noto Nastaliq Urdu",
+        serif;
+
+    font-size:1.25rem;
+
+    line-height:2.2;
+
+    color:#555;
+
+}
+
+/*==============================
+ MAIN TITLE
+==============================*/
+
+#hero-title{
+
+    margin:0 0 28px;
+
+    font-family:
+
+        "Playfair Display",
+        serif;
+
+    font-size:clamp(3rem,5vw,5rem);
+
+    line-height:1.08;
+
+    font-weight:700;
+
+    color:var(--navy);
+
+    letter-spacing:-.03em;
+
+}
+
+#hero-title span{
+
+    position:relative;
+
+    color:var(--gold);
+
+}
+
+#hero-title span::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:100%;
+
+    height:5px;
+
+    border-radius:999px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            var(--gold),
+            transparent
+        );
+
+}
+
+/*==============================
+ DESCRIPTION
+==============================*/
+
+.hero-description{
+
+    max-width:620px;
+
+    margin:0 0 42px;
+
+    font-size:1.08rem;
+
+    line-height:2;
+
+    color:var(--muted);
+
+}
+
+/*==============================
+ BUTTON AREA
+==============================*/
+
+.hero-actions{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:18px;
+
+    margin-bottom:55px;
+
+}
+
+/*==============================
+ PRIMARY BUTTON
+==============================*/
+
+.btn-primary{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    min-width:220px;
+
+    height:58px;
+
+    padding:0 34px;
+
+    border-radius:999px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--navy),
+            #0b2b56
+        );
+
+    color:#fff;
+
+    font-weight:700;
+
+    box-shadow:
+
+        0 18px 40px rgba(7,26,54,.25);
+
+    transition:all .35s ease;
+
+}
+
+.btn-primary:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+
+        0 26px 60px rgba(7,26,54,.30);
+
+}
+
+/*==============================
+ SECONDARY BUTTON
+==============================*/
+
+.btn-secondary{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    min-width:220px;
+
+    height:58px;
+
+    padding:0 34px;
+
+    border-radius:999px;
+
+    background:#fff;
+
+    border:2px solid var(--gold);
+
+    color:var(--navy);
+
+    font-weight:700;
+
+    transition:all .35s ease;
+
+}
+
+.btn-secondary:hover{
+
+    background:#fff8ec;
+
+    transform:translateY(-4px);
+
+}
+
+/*==============================
+ OUTLINE BUTTON
+==============================*/
+
+.btn-outline{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    min-width:220px;
+
+    height:58px;
+
+    padding:0 34px;
+
+    border-radius:999px;
+
+    border:2px dashed rgba(7,26,54,.18);
+
+    color:var(--navy);
+
+    font-weight:700;
+
+    transition:all .35s ease;
+
+}
+
+.btn-outline:hover{
+
+    border-color:var(--gold);
+
+    background:#fffdf8;
+
+}
+
+/*==============================
+ STATISTICS
+==============================*/
+
+.hero-stats{
+
+    display:flex;
+
+    gap:22px;
+
+    flex-wrap:wrap;
+
+}
+
+.stat-card{
+
+    min-width:170px;
+
+    padding:24px;
+
+    border-radius:22px;
+
+    background:#fff;
+
+    box-shadow:
+
+        0 18px 45px rgba(0,0,0,.08);
+
+    transition:all .35s ease;
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-6px);
+
+}
+
+.stat-number{
+
+    display:block;
+
+    margin-bottom:10px;
+
+    font-size:2rem;
+
+    font-weight:800;
+
+    color:var(--gold);
+
+}
+
+.stat-label{
+
+    display:block;
+
+    font-size:.92rem;
+
+    color:var(--muted);
+
+    letter-spacing:.05em;
+
+}
+/*==================================================
+ PART 3
+ HERO IMAGE • FLOATING CARDS • RESPONSIVE
+==================================================*/
+
+/*==============================
+ RIGHT COLUMN
+==============================*/
+
+.hero-visual{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/*==============================
+ HERO IMAGE CARD
+==============================*/
+
+.hero-image-card{
+
+    position:relative;
+
+    width:min(100%,620px);
+
+    aspect-ratio:4/5;
+
+    overflow:hidden;
+
+    border-radius:34px;
+
+    background:#fff;
+
+    box-shadow:
+        0 35px 90px rgba(0,0,0,.14);
+
+    border:1px solid rgba(255,255,255,.85);
+
+}
+
+.hero-image-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+            to top,
+            rgba(7,26,54,.08),
+            transparent 45%
+        );
+
+    pointer-events:none;
+
+    z-index:2;
+
+}
+
+.hero-image-asset{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    object-position:center;
+
+    display:block;
+
+    transition:transform .8s ease;
+
+}
+
+.hero-image-card:hover .hero-image-asset{
+
+    transform:scale(1.04);
+
+}
+
+/*==============================
+ FLOATING CARDS
+==============================*/
+
+.floating-card{
+
+    position:absolute;
+
+    z-index:5;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    min-width:230px;
+
+    padding:18px 22px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.94);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:
+        0 18px 45px rgba(0,0,0,.12);
+
+}
+
+.card-top{
+
+    top:26px;
+
+    left:-35px;
+
+}
+
+.card-bottom{
+
+    bottom:30px;
+
+    right:-35px;
+
+}
+
+.card-icon{
+
+    width:52px;
+
+    height:52px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:linear-gradient(
+        135deg,
+        var(--gold),
+        #e6c766
+    );
+
+    font-size:1.3rem;
+
+}
+
+.floating-card strong{
+
+    display:block;
+
+    color:var(--navy);
+
+    font-size:1rem;
+
+    margin-bottom:4px;
+
+}
+
+.floating-card small{
+
+    color:var(--muted);
+
+    font-size:.82rem;
+
+}
+
+/*==============================
+ SCROLL INDICATOR
+==============================*/
+
+.scroll-indicator{
+
+    margin-top:70px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:8px;
+
+    color:var(--muted);
+
+    font-size:.85rem;
+
+    letter-spacing:.18em;
+
+    text-transform:uppercase;
+
+}
+
+.scroll-arrow{
+
+    font-size:1.4rem;
+
+    color:var(--gold);
+
+    animation:heroBounce 2s infinite;
+
+}
+
+@keyframes heroBounce{
+
+0%,100%{
+
+    transform:translateY(0);
+
+}
+
+50%{
+
+    transform:translateY(8px);
+
+}
+
+}
+
+/*==============================
+ HERO ENTRANCE
+==============================*/
+
+.hero-content>*{
+
+    opacity:0;
+
+    transform:translateY(22px);
+
+    animation:heroFade .8s forwards;
+
+}
+
+.hero-content>*:nth-child(1){animation-delay:.05s;}
+.hero-content>*:nth-child(2){animation-delay:.12s;}
+.hero-content>*:nth-child(3){animation-delay:.20s;}
+.hero-content>*:nth-child(4){animation-delay:.28s;}
+.hero-content>*:nth-child(5){animation-delay:.36s;}
+.hero-content>*:nth-child(6){animation-delay:.44s;}
+.hero-content>*:nth-child(7){animation-delay:.52s;}
+
+.hero-image-card{
+
+    opacity:0;
+
+    transform:translateX(30px);
+
+    animation:heroImage .9s .35s forwards;
+
+}
+
+@keyframes heroFade{
+
+to{
+
+    opacity:1;
+
+    transform:none;
+
+}
+
+}
+
+@keyframes heroImage{
+
+to{
+
+    opacity:1;
+
+    transform:none;
+
+}
+
+}
+
+/*==============================
+ TABLET
+==============================*/
+
+@media(max-width:1100px){
+
+.hero-grid{
+
+    grid-template-columns:1fr;
+
+    gap:70px;
+
+}
+
+.hero-content{
+
+    max-width:100%;
+
+    text-align:center;
+
+}
+
+.hero-hadith,
+.hero-urdu{
+
+    text-align:center;
+
+}
+
+.hero-badge,
+.hero-actions,
+.hero-stats{
+
+    justify-content:center;
+
+}
+
+.hero-image-card{
+
+    max-width:560px;
+
+    margin:auto;
+
+}
+
+.card-top{
+
+    left:20px;
+
+}
+
+.card-bottom{
+
+    right:20px;
+
+}
+
+}
+
+/*==============================
+ MOBILE
+==============================*/
+
+@media(max-width:768px){
+
+.home-hero{
+
+    min-height:auto;
+
+}
+
+.hero-container{
+
+    padding-top:120px;
+
+    padding-bottom:70px;
+
+}
+
+.hero-logo{
+
+    width:90px;
+
+    height:90px;
+
+}
+
+.hero-logo-image{
+
+    width:68px;
+
+    height:68px;
+
+}
+
+#hero-title{
+
+    font-size:2.6rem;
+
+}
+
+.hero-actions{
+
+    flex-direction:column;
+
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-outline{
+
+    width:100%;
+
+}
+
+.hero-stats{
+
+    justify-content:center;
+
+}
+
+.stat-card{
+
+    min-width:150px;
+
+}
+
+.floating-card{
+
+    display:none;
+
+}
+
+.hero-image-card{
+
+    aspect-ratio:4/4.7;
+
+}
+
+}
+
+/*==================================================
+ END OF PREMIUM HERO
+==================================================*/

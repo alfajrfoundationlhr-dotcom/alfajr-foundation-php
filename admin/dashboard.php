@@ -30,7 +30,7 @@ require_once __DIR__ . '/includes/sidebar.php';
 
         <p class="text-muted">
 
-            Welcome to AL-FAJR FOUNDATION Admin Panel.
+            Welcome to <?= htmlspecialchars($foundationName) ?> Admin Panel.
 
         </p>
 
@@ -179,7 +179,7 @@ require_once __DIR__ . '/includes/sidebar.php';
 
         <p class="text-muted mb-4">
 
-            Welcome to the AL-FAJR FOUNDATION Administration Panel.
+            Welcome to the <?= htmlspecialchars($foundationName) ?> Administration Panel.
             Use the sidebar to manage projects, institutions, media,
             news, pages and website settings.
 
