@@ -107,15 +107,13 @@ CARD
 
     overflow:hidden;
 
-    border-radius:30px;
+    border-radius:var(--radius-lg);
 
     background:#fff;
 
     border:1px solid rgba(212,175,55,.18);
 
-    box-shadow:
-
-        0 20px 55px rgba(0,0,0,.08);
+    box-shadow:var(--shadow-md);
 
     transition:
 

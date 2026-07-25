@@ -101,9 +101,9 @@ $gallery = getMedia();
  EMPTY STATE
 ========================================== -->
 
-<article class="gallery-card empty-gallery">
+<article class="empty-placeholder-card reveal">
 
-    <div class="gallery-empty-icon">
+    <div class="placeholder-icon">
 
         <i class="fa-solid fa-camera-retro"></i>
 
@@ -164,7 +164,7 @@ $gallery = getMedia();
             <div class="gallery-cta-buttons">
 
                 <a
-                    href="gallery.php"
+                    href="index.php#media"
                     class="btn-primary">
 
                     View Complete Gallery

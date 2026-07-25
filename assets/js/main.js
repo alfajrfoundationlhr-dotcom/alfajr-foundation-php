@@ -192,8 +192,8 @@ document.addEventListener("DOMContentLoaded", function () {
     =========================================*/
 
     const revealItems = document.querySelectorAll(
-
-        ".hero-content,\
+        ".reveal,\
+         .hero-content,\
          .hero-visual,\
          .about-card,\
          .institution-card,\
@@ -201,106 +201,63 @@ document.addEventListener("DOMContentLoaded", function () {
          .media-card,\
          .contact-card,\
          .footer-column"
-
     );
 
     const revealObserver = new IntersectionObserver(function (entries) {
-
         entries.forEach(function (entry) {
-
             if (entry.isIntersecting) {
-
                 entry.target.classList.add("show");
-
             }
-
         });
-
     }, {
-
         threshold: 0.15
-
     });
 
     revealItems.forEach(function (item) {
-
         item.classList.add("reveal");
-
         revealObserver.observe(item);
-
     });
 
-
     /*=========================================
-      HERO COUNTER
+      COUNTER ANIMATION
     =========================================*/
 
-    const counters = document.querySelectorAll(".stat-number");
+    const counters = document.querySelectorAll(".stat-number, .stat-card strong[data-count]");
 
-    let counterStarted = false;
-
-    function startCounter() {
-
-        if (counterStarted) return;
-
-        counterStarted = true;
-
-        counters.forEach(function (counter) {
-
-            const original = counter.innerText;
-
-            const number = parseInt(original.replace(/\D/g, ""));
-
-            if (isNaN(number)) return;
-
-            let current = 0;
-
-            const increment = Math.max(1, Math.ceil(number / 80));
-
-            const timer = setInterval(function () {
-
-                current += increment;
-
-                if (current >= number) {
-
-                    current = number;
-
-                    clearInterval(timer);
-
-                }
-
-                counter.innerText = original.replace(/\d[\d,]*/, current);
-
-            }, 20);
-
+    const counterObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                const counter = entry.target;
+                animateCounter(counter);
+                counterObserver.unobserve(counter);
+            }
         });
+    }, {
+        threshold: 0.3
+    });
 
-    }
+    counters.forEach(function (counter) {
+        counterObserver.observe(counter);
+    });
 
-    const heroStats = document.querySelector(".hero-stats");
+    function animateCounter(counter) {
+        const dataCount = counter.getAttribute("data-count");
+        const original = dataCount ? dataCount + "+" : counter.innerText;
+        const number = dataCount ? parseInt(dataCount) : parseInt(original.replace(/\D/g, ""));
 
-    if (heroStats) {
+        if (isNaN(number)) return;
 
-        const counterObserver = new IntersectionObserver(function (entries) {
+        let current = 0;
+        const increment = Math.max(1, Math.ceil(number / 80));
 
-            entries.forEach(function (entry) {
-
-                if (entry.isIntersecting) {
-
-                    startCounter();
-
-                }
-
-            });
-
-        }, {
-
-            threshold: 0.4
-
-        });
-
-        counterObserver.observe(heroStats);
-
+        const timer = setInterval(function () {
+            current += increment;
+            if (current >= number) {
+                current = number;
+                clearInterval(timer);
+            }
+            counter.innerText = original.replace(/\d[\d,]*/, current);
+        }, 20);
     }
 
 

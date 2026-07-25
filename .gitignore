@@ -1,3 +1,20 @@
-# Ignore uploaded files
+.vscode/
+.idea/
+node_modules/
+vendor/
+.venv/
+cache/
+logs/
+tmp/
+brain/
+.antigravity/
+*.log
+*.cache
+.env
+.env.local
+.DS_Store
+Thumbs.db
+
+# Keep uploaded files structure but ignore content if necessary
 admin/uploads/**
 !admin/uploads/.gitkeep

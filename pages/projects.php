@@ -184,9 +184,9 @@ $projects = getProjects();
      EMPTY STATE
 =========================== -->
 
-<article class="project-card empty-project">
+<article class="empty-placeholder-card reveal">
 
-    <div class="project-icon">
+    <div class="placeholder-icon">
 
         <i class="fa-solid fa-hand-holding-heart"></i>
 

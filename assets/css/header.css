@@ -1097,6 +1097,65 @@ button:focus-visible{
 
 }
 
+/*==============================
+ GLOBAL BUTTON SYSTEM
+==============================*/
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 220px;
+    height: 58px;
+    padding: 0 34px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all .35s cubic-bezier(.4, 0, .2, 1);
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--navy), #0b2b56);
+    color: #fff;
+    box-shadow: 0 18px 40px rgba(7, 26, 54, 0.25);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 60px rgba(7, 26, 54, 0.3);
+    color: #fff;
+}
+
+.btn-secondary {
+    background: #fff;
+    border: 2px solid var(--gold);
+    color: var(--navy);
+}
+
+.btn-secondary:hover {
+    background: #fff8ec;
+    transform: translateY(-4px);
+    color: var(--navy);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px dashed rgba(7, 26, 54, 0.18);
+    color: var(--navy);
+}
+
+.btn-outline:hover {
+    border-color: var(--gold);
+    background: #fffdf8;
+    transform: translateY(-4px);
+}
+
 /*==================================================
  END OF HEADER.CSS
 ==================================================*/

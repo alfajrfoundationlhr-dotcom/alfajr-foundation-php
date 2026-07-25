@@ -77,8 +77,8 @@
                 endforeach;
             else :
                 ?>
-                <article class="institution-card">
-                    <div class="institution-icon">
+                <article class="empty-placeholder-card reveal">
+                    <div class="placeholder-icon">
                         <i class="fa-solid fa-school"></i>
                     </div>
                     <h3>Institutions Coming Soon</h3>
